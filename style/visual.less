@@ -1,0 +1,153 @@
+/* Ranking Azabache Chart Styles */
+
+.ranking-azabache-chart {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: transparent;
+
+    /* Bar styling */
+    rect.bar {
+        transition: fill 0.2s ease-out, opacity 0.2s ease-out;
+
+        &:hover {
+            opacity: 0.85;
+            filter: brightness(1.1);
+            cursor: pointer;
+        }
+
+        /* Keyboard focus outline */
+        &:focus,
+        &.focused {
+            outline: 2px solid #0078D4;
+            outline-offset: 2px;
+        }
+
+        /* Selection state */
+        &.selected {
+            opacity: 1.0;
+            filter: brightness(1.15);
+        }
+    }
+
+    /* Scrollable variant - allow vertical scrolling when needed */
+    &.scrollable {
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Axes */
+    g.axis {
+        line {
+            stroke: #e0e0e0;
+            stroke-width: 1;
+        }
+
+        path {
+            stroke: #e0e0e0;
+            stroke-width: 1;
+        }
+
+        text {
+            fill: #666;
+            font-family: "Segoe UI", sans-serif;
+        }
+    }
+
+    g.x-axis {
+        text {
+            text-anchor: middle;
+        }
+    }
+
+    g.y-axis {
+        text {
+            text-anchor: end;
+            dominant-baseline: middle;
+        }
+    }
+
+    /* Value labels on bars */
+    text.bar-label {
+        pointer-events: none;
+        transition: font-weight 0.2s ease-out;
+
+        &:hover {
+            font-weight: 700;
+        }
+    }
+}
+
+/* High contrast mode styling */
+.ranking-azabache-chart.ranking-azabache-high-contrast {
+    rect.bar {
+        &:hover {
+            opacity: 1.0;
+            filter: brightness(1.0); /* No brightness change in high contrast */
+        }
+
+        &.selected {
+            opacity: 1.0;
+            filter: brightness(1.0);
+        }
+    }
+
+    g.axis {
+        line {
+            stroke: #000;
+            stroke-width: 1.5;
+        }
+
+        path {
+            stroke: #000;
+            stroke-width: 1.5;
+        }
+
+        text {
+            fill: #000;
+        }
+    }
+}
+
+/* Tooltip - mismo estilo que Medidor */
+.ranking-azabache-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.88);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: "Segoe UI", sans-serif;
+    z-index: 1000;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+    line-height: 1.4;
+    max-width: 250px;
+    word-wrap: break-word;
+
+    &.visible {
+        opacity: 1;
+        transition: opacity 200ms ease-in-out;
+    }
+
+    &.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* General SVG text styling */
+text {
+    font-family: "Segoe UI", sans-serif;
+    user-select: none;
+}
+
+/* Container */
+.ranking-azabache-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}

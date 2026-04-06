@@ -1,0 +1,202 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Category Data",
+            "name": "category",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Measure Data",
+            "name": "measure",
+            "kind": "Measure"
+        }
+    ],
+    "objects": {
+        "barColors": {
+            "displayName": "Bar Colors",
+            "properties": {
+                "defaultColor": {
+                    "displayName": "Default Color",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "fill": {
+                    "displayName": "Fill (Fallback)",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "fillRule": {
+                    "displayName": "Fill Rule",
+                    "type": {
+                        "enumeration": [
+                            {
+                                "displayName": "Single Color",
+                                "value": "singleColor"
+                            },
+                            {
+                                "displayName": "Variable by Value",
+                                "value": "variableByValue"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "formatting": {
+            "displayName": "Formatting",
+            "properties": {
+                "fontSize": {
+                    "displayName": "Font Size",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "labelDisplay": {
+                    "displayName": "Label Display",
+                    "type": {
+                        "enumeration": [
+                            {
+                                "displayName": "Inline",
+                                "value": "inline"
+                            },
+                            {
+                                "displayName": "Axis",
+                                "value": "axis"
+                            },
+                            {
+                                "displayName": "Both",
+                                "value": "both"
+                            },
+                            {
+                                "displayName": "None",
+                                "value": "none"
+                            }
+                        ]
+                    }
+                },
+                "labelMaxWidth": {
+                    "displayName": "Label Max Width (px)",
+                    "type": {
+                        "numeric": true
+                    }
+                }
+            }
+        },
+        "dataSettings": {
+            "displayName": "Data Settings",
+            "properties": {
+                "topN": {
+                    "displayName": "Top N Categories",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "showOthersGroup": {
+                    "displayName": "Show Others Group",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "sortOrder": {
+                    "displayName": "Sort Order",
+                    "type": {
+                        "enumeration": [
+                            {
+                                "displayName": "Descending",
+                                "value": "descending"
+                            },
+                            {
+                                "displayName": "Ascending",
+                                "value": "ascending"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "tooltipLabels": {
+            "displayName": "Tooltip Labels",
+            "properties": {
+                "categoryLabel": {
+                    "displayName": "Category Label",
+                    "type": {
+                        "text": true
+                    }
+                },
+                "valueLabel": {
+                    "displayName": "Value Label",
+                    "type": {
+                        "text": true
+                    }
+                },
+                "percentageLabel": {
+                    "displayName": "Percentage Label",
+                    "type": {
+                        "text": true
+                    }
+                }
+            }
+        },
+        "axisLayout": {
+            "displayName": "Axis Layout",
+            "properties": {
+                "showXAxis": {
+                    "displayName": "Show X Axis",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "showYAxis": {
+                    "displayName": "Show Y Axis",
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "axisLabelSize": {
+                    "displayName": "Axis Label Size",
+                    "type": {
+                        "numeric": true
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "categorical": {
+                "categories": {
+                    "for": {
+                        "in": "category"
+                    },
+                    "dataReductionAlgorithm": {
+                        "top": {
+                            "percent": {
+                                "%": 100
+                            }
+                        }
+                    }
+                },
+                "values": {
+                    "select": [
+                        {
+                            "bind": {
+                                "to": "measure"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "privileges": []
+}

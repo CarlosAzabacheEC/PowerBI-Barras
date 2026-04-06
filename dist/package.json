@@ -1,0 +1,17 @@
+{
+		"version": "1.0.0.0",
+		"author": {"name":"Development Team","email":"dev@example.com"},
+		"resources": [
+			{
+				"resourceId": "rId0",
+				"sourceType": 5,
+				"file": "resources/powerBIBarras7EE6388B159F43999D6666AA87887D1E.pbiviz.json"
+			}
+		],
+		"visual": {"name":"powerBIBarras","displayName":"Ranking Azabache","guid":"powerBIBarras7EE6388B159F43999D6666AA87887D1E","visualClassName":"Visual","version":"1.0.0.0","description":"Horizontal performance bar chart with extensive formatting controls and D3 animations","supportUrl":"https://github.com/powerbi-visuals","gitHubUrl":"https://github.com/powerbi-visuals"},
+		"metadata": {
+			"pbivizjson": {
+				"resourceId": "rId0"
+			}
+		}
+	}

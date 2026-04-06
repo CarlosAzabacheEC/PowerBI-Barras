@@ -1,0 +1,120 @@
+/* Ranking Azabache Chart Styles */
+.ranking-azabache-chart {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  /* Bar styling */
+  /* Scrollable variant - allow vertical scrolling when needed */
+  /* Axes */
+  /* Value labels on bars */
+}
+.ranking-azabache-chart rect.bar {
+  transition: fill 0.2s ease-out, opacity 0.2s ease-out;
+  /* Keyboard focus outline */
+  /* Selection state */
+}
+.ranking-azabache-chart rect.bar:hover {
+  opacity: 0.85;
+  filter: brightness(1.1);
+  cursor: pointer;
+}
+.ranking-azabache-chart rect.bar:focus,
+.ranking-azabache-chart rect.bar.focused {
+  outline: 2px solid #0078D4;
+  outline-offset: 2px;
+}
+.ranking-azabache-chart rect.bar.selected {
+  opacity: 1;
+  filter: brightness(1.15);
+}
+.ranking-azabache-chart.scrollable {
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ranking-azabache-chart g.axis line {
+  stroke: #e0e0e0;
+  stroke-width: 1;
+}
+.ranking-azabache-chart g.axis path {
+  stroke: #e0e0e0;
+  stroke-width: 1;
+}
+.ranking-azabache-chart g.axis text {
+  fill: #666;
+  font-family: "Segoe UI", sans-serif;
+}
+.ranking-azabache-chart g.x-axis text {
+  text-anchor: middle;
+}
+.ranking-azabache-chart g.y-axis text {
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+.ranking-azabache-chart text.bar-label {
+  pointer-events: none;
+  transition: font-weight 0.2s ease-out;
+}
+.ranking-azabache-chart text.bar-label:hover {
+  font-weight: 700;
+}
+/* High contrast mode styling */
+.ranking-azabache-chart.ranking-azabache-high-contrast rect.bar:hover {
+  opacity: 1;
+  filter: brightness(1);
+  /* No brightness change in high contrast */
+}
+.ranking-azabache-chart.ranking-azabache-high-contrast rect.bar.selected {
+  opacity: 1;
+  filter: brightness(1);
+}
+.ranking-azabache-chart.ranking-azabache-high-contrast g.axis line {
+  stroke: #000;
+  stroke-width: 1.5;
+}
+.ranking-azabache-chart.ranking-azabache-high-contrast g.axis path {
+  stroke: #000;
+  stroke-width: 1.5;
+}
+.ranking-azabache-chart.ranking-azabache-high-contrast g.axis text {
+  fill: #000;
+}
+/* Tooltip - mismo estilo que Medidor */
+.ranking-azabache-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.88);
+  color: white;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: "Segoe UI", sans-serif;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  line-height: 1.4;
+  max-width: 250px;
+  word-wrap: break-word;
+}
+.ranking-azabache-tooltip.visible {
+  opacity: 1;
+  transition: opacity 200ms ease-in-out;
+}
+.ranking-azabache-tooltip.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+/* General SVG text styling */
+text {
+  font-family: "Segoe UI", sans-serif;
+  user-select: none;
+}
+/* Container */
+.ranking-azabache-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
